@@ -36,7 +36,7 @@ import yaml
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
-from sources.DSJSource import DSJSource
+from sources.EconSource import EconSource
 
 CHECKERBOARD_COLS = 9   # inner corners, not squares
 CHECKERBOARD_ROWS = 6
@@ -46,7 +46,7 @@ OUTPUT_PATH = _HERE / "calibration_result.yaml"
 
 
 def main():
-    source = DSJSource()
+    source = EconSource()
 
     objp = np.zeros((CHECKERBOARD_ROWS * CHECKERBOARD_COLS, 3), np.float32)
     objp[:, :2] = np.mgrid[0:CHECKERBOARD_COLS, 0:CHECKERBOARD_ROWS].T.reshape(-1, 2)

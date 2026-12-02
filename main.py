@@ -2,7 +2,7 @@ from pathlib import Path
 
 #from sources.CameraSource import CameraSource
 from sources.MP4Source import MP4Source
-from sources.DSJSource import DSJSource
+from sources.EconSource import EconSource
 
 from detectors.HailoSegDetector import HailoSegDetector
 from detectors.YOLOBranchSeg import YOLOBranchSeg
@@ -38,13 +38,13 @@ def main():
     conf = config.get("detector.confidence_threshold")
 
     try:
-        source = DSJSource()
+        source = EconSource()
         detector = HailoSegDetector(hef_path=str(_here / "model" / "yolov8_segmentation.hef"), conf=conf)
-        logger.info("Using DSJ source with Hailo detector")
-        print("Source: DSJ-3079-HE + Hailo (.hef)")
+        logger.info("Using e-con See3CAM_24CUG source with Hailo detector")
+        print("Source: e-con See3CAM_24CUG + Hailo (.hef)")
     except Exception as e:
-        logger.warning(f"DSJ/Hailo unavailable ({e}), falling back to MP4 + YOLO")
-        print(f"Source: MP4 + YOLO (.pt) [DSJ unavailable: {e}]")
+        logger.warning(f"e-con/Hailo unavailable ({e}), falling back to MP4 + YOLO")
+        print(f"Source: MP4 + YOLO (.pt) [e-con unavailable: {e}]")
         source = MP4Source(str(_here / "sources" / "example.mp4"))
         detector = YOLOBranchSeg(model_path=str(_here / "model" / "best_small.pt"), conf=conf)
 

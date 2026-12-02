@@ -11,6 +11,7 @@ env var overrides it). Output goes to recordings/<source>_<timestamp>.mp4 and
 can be played back through the pipeline with source.type: "mp4".
 """
 import argparse
+import signal
 import logging
 import os
 import sys
@@ -38,6 +39,14 @@ def make_source(cfg):
     """Build the frame source named by source.type. Imports are lazy so a
     missing optional dependency (picamera2, serial) only matters if used."""
     source_type = cfg.get("source.type")
+    if source_type == "econ":
+        from sources.EconSource import EconSource
+        return EconSource(
+            width=cfg.get("econ.resolution_width", 1280),
+            height=cfg.get("econ.resolution_height", 720),
+            fps=cfg.get("econ.fps", 60),
+            exposure_ms=cfg.get("econ.exposure_ms", 5.0),
+        )
     if source_type == "dsj":
         from sources.DSJSource import DSJSource
         return DSJSource(
@@ -64,6 +73,14 @@ def main():
     parser.add_argument("--no-preview", action="store_true", help="Don't open a preview window")
     parser.add_argument("--output", default=None, help="Output .mp4 path (default: recordings/<source>_<timestamp>.mp4)")
     args = parser.parse_args()
+
+    # A kill (SIGTERM, closed terminal = SIGHUP) skips the finally block, so the
+    # mp4 is never finalized (no moov atom) and can't be played. Turn those
+    # signals into the same clean stop as Ctrl+C.
+    def _stop(signum, frame):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, _stop)
+    signal.signal(signal.SIGHUP, _stop)
 
     cfg = ConfigManager(args.config)
     source_type = cfg.get("source.type")

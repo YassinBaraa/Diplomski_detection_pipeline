@@ -2,7 +2,7 @@
 
 # Source Configuration
 source:
-  type: "dsj"  # "dsj", "mp4", "camera", or "nicla"
+  type: "econ"  # "econ", "dsj", "mp4", "camera", or "nicla"
   video_path: "sources/example.mp4"  # Path to video file
   nicla_serial_port: "/dev/ttyACM0"
   nicla_baudrate: 115200
@@ -19,6 +19,15 @@ camera:
   resolution_width: 1280
   resolution_height: 720
   format: "RGB888"
+
+# e-con See3CAM_24CUG USB camera (if source type is "econ") -- UVC, global shutter,
+# MJPG 1280x720@60 / 1920x1080@60 / 1920x1200@55 (see sources/EconSource.py).
+# Resolved via udev by-id path; the size must be one of those modes.
+econ:
+  resolution_width: 1280
+  resolution_height: 720
+  fps: 60
+  exposure_ms: 5.0    # fixed manual exposure in ms (camera range 0..1000); null = camera auto (can drop fps in dim light)
 
 # DSJ-3079-HE USB camera (if source type is "dsj") -- standard UVC device,
 # resolved by udev by-id path (see sources/DSJSource.py); device/width/height/fps
