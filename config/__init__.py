@@ -45,8 +45,6 @@ class ConfigManager:
             self.config["source"] = {}
         if "detector" not in self.config:
             self.config["detector"] = {}
-        if "visualization" not in self.config:
-            self.config["visualization"] = {}
         
         # Source overrides
         if "PIPELINE_SOURCE_TYPE" in os.environ:
@@ -55,16 +53,6 @@ class ConfigManager:
             self.config["source"]["video_path"] = os.environ["PIPELINE_VIDEO_PATH"]
         if "PIPELINE_NICLA_SERIAL_PORT" in os.environ:
             self.config["source"]["nicla_serial_port"] = os.environ["PIPELINE_NICLA_SERIAL_PORT"]
-        if "PIPELINE_NICLA_BAUDRATE" in os.environ:
-            try:
-                self.config["source"]["nicla_baudrate"] = int(os.environ["PIPELINE_NICLA_BAUDRATE"])
-            except ValueError:
-                logger.warning("Invalid PIPELINE_NICLA_BAUDRATE, using default")
-        if "PIPELINE_NICLA_BOOT_DELAY_SEC" in os.environ:
-            try:
-                self.config["source"]["nicla_boot_delay_sec"] = int(os.environ["PIPELINE_NICLA_BOOT_DELAY_SEC"])
-            except ValueError:
-                logger.warning("Invalid PIPELINE_NICLA_BOOT_DELAY_SEC, using default")
 
         # Detector overrides
         if "PIPELINE_DETECTOR_TYPE" in os.environ:
@@ -78,11 +66,6 @@ class ConfigManager:
                 )
             except ValueError:
                 logger.warning("Invalid PIPELINE_CONF_THRESHOLD, using default")
-
-        # Visualization override
-        if "PIPELINE_VISUALIZATION_ENABLED" in os.environ:
-            enabled = os.environ["PIPELINE_VISUALIZATION_ENABLED"].lower() in ("true", "1", "yes")
-            self.config["visualization"]["enabled"] = enabled
 
     def get(self, key_path: str, default=None):
         """Get config value using dot notation.
@@ -110,7 +93,7 @@ class ConfigManager:
         """Get entire config section.
 
         Args:
-            section: Section name, e.g., "detector", "candidate_scoring"
+            section: Section name, e.g., "tracking", "test_record"
 
         Returns:
             Dictionary of config values

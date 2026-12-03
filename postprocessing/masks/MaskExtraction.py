@@ -1,5 +1,4 @@
 import numpy as np
-import cv2
 import logging
 from pipeline.Stage import Stage
 

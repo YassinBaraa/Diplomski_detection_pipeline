@@ -1,5 +1,4 @@
 import supervision as sv
-import cv2
 import numpy as np
 from trackers.Tracker import Tracker
 

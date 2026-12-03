@@ -67,8 +67,7 @@ detection_pipeline/
 │   ├── masks/MaskExtraction.py
 │   ├── geometry/
 │   │   ├── DistanceHeatmap.py
-│   │   ├── BitmaskSkeleton.py
-│   │   └── LineFit.py
+│   │   └── BitmaskSkeleton.py
 │   └── scoring/
 │       ├── CandidateScoring.py
 │       ├── WarmupFinalPoint.py      # Warmup → hierarchical clustering → final_point lock

@@ -6,12 +6,6 @@ from pipeline.Stage import Stage
 logger = logging.getLogger(__name__)
 
 
-# Constraints (hard filters) - disabled to allow all tracks through
-ASPECT_RATIO_MIN = 0.0  # Allow any aspect ratio
-ASPECT_RATIO_MAX = float("inf")  # was 10, which dropped long horizontal branches (w/h > 10)
-BBOX_SIZE_MIN = 0.0     # Allow any size
-BBOX_SIZE_MAX = 1.0
-
 # Orientation filter: only branches running (roughly) horizontal or vertical in the image
 # are candidates. The direction comes from a line fit through the track's skeleton pixels.
 ORIENTATION_FILTER = True
@@ -143,7 +137,7 @@ class CandidateScoring(Stage):
         return pts[hit, 0], pts[hit, 1]
 
     def _pick_point(self, mask_i, xyxy, ctx, track_id, frame_w, frame_h, other_mask=None, tip_rule=True):
-        """Returns (x, y, heat_norm, center_norm, on_skeleton, relaxed), None if no skeleton pixel, or
+        """Returns (x, y, heat_norm, center_norm, on_skeleton), None if no skeleton pixel, or
         NO_ROOM if every skeleton pixel is too close to the branch's ends. tip_rule=False drops the
         END_MARGIN_WIDTHS rule (END_MARGIN_PX from every end still applies): the point of a branch the
         operator chose although it has no room (live view).
@@ -170,7 +164,6 @@ class CandidateScoring(Stage):
         # branch's own two ends (the farthest-apart endpoints not at the frame edge) END_MARGIN_WIDTHS
         # widths beyond the skeleton end (which stops about half a width short of the tip).
         # Nothing left -> NO_ROOM: this branch gets no point (never the tip as a fallback).
-        relaxed = False
         half_px = heat * ctx.debug.get("heatmap_max_px", 0.0)
         med_half_all = float(np.median(half_px)) if half_px.max() > 0 else 0.0
         ends = _endpoints(sk)
@@ -229,7 +222,7 @@ class CandidateScoring(Stage):
                 if pixel_score[j] >= pixel_score[best] - POINT_KEEP_MARGIN:
                     best = int(j)
 
-        return int(xs[best]), int(ys[best]), float(heat_norm[best]), float(center_norm[best]), True, relaxed
+        return int(xs[best]), int(ys[best]), float(heat_norm[best]), float(center_norm[best]), True
 
     def run(self, ctx):
         if ctx.tracks is None or len(ctx.tracks) == 0:
@@ -272,24 +265,11 @@ class CandidateScoring(Stage):
 
             x1, y1, x2, y2 = map(float, xyxy)
 
-            # aspect ratio
             width = x2 - x1
             height = y2 - y1
 
             if width <= 0 or height <= 0:
                 continue
-
-            aspect_ratio = width / height
-
-            if not (ASPECT_RATIO_MIN <= aspect_ratio <= ASPECT_RATIO_MAX):
-                continue  # Reject if aspect ratio not in range
-
-            # size constraint
-            bbox_area = width * height
-            size_ratio = bbox_area / frame_area
-
-            if not (BBOX_SIZE_MIN <= size_ratio <= BBOX_SIZE_MAX):
-                continue  # Reject if size not in range
 
             angle = _branch_angle(mask_i, ctx.skeleton, (x1, y1, x2, y2), frame_w, frame_h)
             off_direction = ORIENTATION_FILTER and not _orientation_ok(angle)
@@ -311,8 +291,7 @@ class CandidateScoring(Stage):
                                      "confidence": float(confidence or 0.0)})
                     continue
             if picked is not None:
-                px, py, norm_thickness, norm_center, on_skeleton, relaxed = picked
-                skipped_boundary += int(relaxed)
+                px, py, norm_thickness, norm_center, on_skeleton = picked
             else:
                 # No usable mask/skeleton: fall back to the bbox centre, with no thickness credit
                 px, py = int((x1 + x2) / 2), int((y1 + y2) / 2)
@@ -342,7 +321,7 @@ class CandidateScoring(Stage):
                 "confidence": float(norm_confidence),
                 "center_distance": float(norm_center),
                 "thickness": float(norm_thickness),
-                "bbox_size": float(size_ratio),
+                "bbox_size": float(width * height / frame_area),
                 "bbox": (int(x1), int(y1), int(x2), int(y2)),
                 "distance_to_boundary": heat_here,
                 "on_skeleton": on_skeleton,

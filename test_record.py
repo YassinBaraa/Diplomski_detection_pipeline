@@ -37,7 +37,6 @@ CONF        = _config.get("detector.confidence_threshold")
 STAGES      = _cfg["stages"]
 VIS_W       = 640
 VIS_H       = 384
-NICLA_FPS   = 10
 
 
 def make_detector():
@@ -145,35 +144,6 @@ def run_mp4_stage(video, idx, name, stages, vis_fn, detector):
         writer.release()
         source.release()
     logger.info(f"Stage {idx} ({name}): {frame_count} frames saved → {out_path}")
-
-
-def run_nicla_phase(detector):
-    out_path = OUT_DIR / "nicla_full_pipeline.mp4"
-    source = NiclaSource()
-    tracker = build_tracker(detector, TRACKING)
-    postprocessor = PostProcessor([
-        MaskExtraction(), DistanceHeatmap(), BitmaskSkeleton(),
-        CandidateScoring(), CandidateVisualizer(),
-    ])
-    pipeline = DetectionPipeline(source, detector, tracker, postprocessor)
-    writer = None
-    frame_count = 0
-    try:
-        for ctx in pipeline.run():
-            vis = ctx.debug.get("branch_score_image", ctx.frame).copy()
-            add_label(vis, "Nicla Full Pipeline")
-            if writer is None:
-                h, w = vis.shape[:2]
-                writer = create_writer(out_path, w, h, NICLA_FPS)
-            writer.write(vis)
-            frame_count += 1
-    except KeyboardInterrupt:
-        logger.info("Nicla phase stopped by user (Ctrl+C)")
-    finally:
-        if writer is not None:
-            writer.release()
-        source.release()
-    logger.info(f"Nicla phase: {frame_count} frames saved → {out_path}")
 
 
 def main():

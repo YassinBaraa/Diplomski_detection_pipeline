@@ -1,5 +1,4 @@
 from pipeline.PipelineContext import PipelineContext
-import numpy as np
 import logging
 import time
 
