@@ -108,6 +108,10 @@ Once `config/econ_fisheye.npz` exists, `EconSource.read()` returns corrected fra
 returns raw frames. Anything converting pixels to angles must use the corrected
 image's `fx/fy/cx/cy` (printed by `calibrate` and at camera start), with zero distortion.
 
+`EconSource` then mirrors each frame left-right (`MIRROR`; `ROTATE_CCW` can also rotate
+it 90°, currently off). Frames are 1280x720 and the intrinsics are those of that final
+image.
+
 ## NiclaSource
 
 Reads JPEG frames and ToF distance from an Arduino Nicla Vision over USB serial (`/dev/ttyACM0`, 115200 baud).

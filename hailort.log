@@ -1068,3 +1068,430 @@
 [2026-12-02 13:39:11.706] [16395] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.196982 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
 [2026-12-02 13:39:11.706] [16395] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.213092 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
 [2026-12-02 13:39:31.191] [16395] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 11:38:55.686] [21707] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 11:38:55.708] [21707] [HailoRT] [error] [driver_os_specific.cpp:34] [open_device_file] CHECK failed - Failed to open device file /dev/hailo0 with error 6
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [hailort_driver.cpp:148] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [pcie_device.cpp:87] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [device.cpp:130] [create_pcie] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [vdevice.cpp:837] [create_devices] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [vdevice.cpp:662] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [shared_resource_manager.hpp:81] [register_resource] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [vdevice.cpp:133] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:38:55.711] [21707] [HailoRT] [error] [vdevice.cpp:567] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.784] [22683] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [driver_os_specific.cpp:34] [open_device_file] CHECK failed - Failed to open device file /dev/hailo0 with error 6
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [hailort_driver.cpp:148] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [pcie_device.cpp:87] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [device.cpp:130] [create_pcie] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [vdevice.cpp:837] [create_devices] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [vdevice.cpp:662] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [shared_resource_manager.hpp:81] [register_resource] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [vdevice.cpp:133] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:02.809] [22683] [HailoRT] [error] [vdevice.cpp:567] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:07.059] [22773] [HailoRT] [error] [driver_os_specific.cpp:34] [open_device_file] CHECK failed - Failed to open device file /dev/hailo0 with error 6
+[2026-12-03 11:42:07.059] [22773] [HailoRT] [error] [hailort_driver.cpp:148] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:07.059] [22773] [HailoRT] [error] [pcie_device.cpp:87] [create] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:42:07.059] [22773] [HailoRT] [error] [device.cpp:130] [create_pcie] CHECK_SUCCESS failed with status=HAILO_DRIVER_OPERATION_FAILED(36)
+[2026-12-03 11:50:25.332] [3024] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 11:50:25.354] [3024] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 11:50:25.356] [3024] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 11:50:25.356] [3024] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 11:50:25.849] [3024] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 11:50:25.849] [3024] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 11:50:25.860] [3024] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 11:50:25.860] [3024] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 11:50:25.898] [3024] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 48.252721 milliseconds
+[2026-12-03 11:50:25.898] [3024] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 49.041102 milliseconds
+[2026-12-03 11:50:25.899] [3024] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 11:50:25.901] [3024] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 3241)
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 11:50:25.902] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.903] [3024] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:50:25.904] [3024] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.212702 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 11:50:25.904] [3024] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.228016 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 11:51:57.104] [3824] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 11:51:57.116] [3824] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 11:51:57.116] [3824] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 11:51:57.116] [3824] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 11:51:57.127] [3824] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 11:51:57.127] [3824] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 11:51:57.134] [3824] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 11:51:57.134] [3824] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 45.203388 milliseconds
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 45.647776 milliseconds
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 11:51:57.173] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 3889)
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.196963 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 11:51:57.174] [3824] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.209388 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 11:52:52.188] [3824] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:04:59.479] [8519] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:04:59.491] [8519] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:04:59.491] [8519] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:04:59.491] [8519] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:04:59.503] [8519] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:04:59.503] [8519] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:04:59.510] [8519] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:04:59.510] [8519] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:04:59.552] [8519] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 49.460862 milliseconds
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 49.902862 milliseconds
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 8624)
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.553] [8519] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:04:59.554] [8519] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.211408 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:04:59.554] [8519] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.226371 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:05:50.856] [8519] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:08:56.331] [10048] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:08:56.344] [10048] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:08:56.344] [10048] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:08:56.344] [10048] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:08:56.358] [10048] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:08:56.358] [10048] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:08:56.367] [10048] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:08:56.367] [10048] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 61.907186 milliseconds
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 62.376873 milliseconds
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:08:56.421] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 10079)
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.292001 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:08:56.422] [10048] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.31026 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:08:56.423] [10048] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:08:56.424] [10048] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.007426 ms
+[2026-12-03 12:08:56.424] [10048] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.027926 ms
+[2026-12-03 12:08:56.424] [10048] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:08:56.424] [10048] [HailoRT] [info] [queue_elements.cpp:570] [execute_deactivate] enqueue() in element EntryPushQEl0yolov8m_seg/input_layer1 was aborted, got status = HAILO_SHUTDOWN_EVENT_SIGNALED(57)
+[2026-12-03 12:08:56.424] [10048] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element EntryPushQEl0yolov8m_seg/input_layer1 has 0 frames in his Queue on destruction
+[2026-12-03 12:09:06.401] [10094] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:09:06.412] [10094] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:09:06.412] [10094] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:09:06.412] [10094] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:09:06.425] [10094] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:06.425] [10094] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:06.433] [10094] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:09:06.433] [10094] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:09:06.477] [10094] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 52.256826 milliseconds
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 52.726217 milliseconds
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 10148)
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.478] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.223353 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:06.479] [10094] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.243075 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:13.015] [10094] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:09:35.667] [10281] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:09:35.680] [10281] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:09:35.680] [10281] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:09:35.680] [10281] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:09:35.694] [10281] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:35.694] [10281] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:35.703] [10281] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:09:35.703] [10281] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:09:35.751] [10281] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 56.364331 milliseconds
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 56.920667 milliseconds
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:09:35.752] [10281] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 10333)
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.222797 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:35.753] [10281] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.244686 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:38.740] [10281] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:09:38.741] [10281] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.005963 ms
+[2026-12-03 12:09:38.741] [10281] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.030834 ms
+[2026-12-03 12:09:38.741] [10281] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:09:38.741] [10281] [HailoRT] [info] [queue_elements.cpp:570] [execute_deactivate] enqueue() in element EntryPushQEl0yolov8m_seg/input_layer1 was aborted, got status = HAILO_SHUTDOWN_EVENT_SIGNALED(57)
+[2026-12-03 12:09:38.741] [10281] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element EntryPushQEl0yolov8m_seg/input_layer1 has 0 frames in his Queue on destruction
+[2026-12-03 12:09:45.809] [10370] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:09:45.820] [10370] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:09:45.820] [10370] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:09:45.820] [10370] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:09:45.833] [10370] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:45.833] [10370] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:45.842] [10370] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:09:45.842] [10370] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:09:45.890] [10370] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 56.48318 milliseconds
+[2026-12-03 12:09:45.890] [10370] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 56.972589 milliseconds
+[2026-12-03 12:09:45.890] [10370] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:09:45.890] [10370] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 10409)
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.891] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.248908 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:45.892] [10370] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.268019 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:50.854] [10370] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:09:50.854] [10370] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.005463 ms
+[2026-12-03 12:09:50.854] [10370] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.027259 ms
+[2026-12-03 12:09:50.854] [10370] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:09:50.854] [10370] [HailoRT] [info] [queue_elements.cpp:570] [execute_deactivate] enqueue() in element EntryPushQEl0yolov8m_seg/input_layer1 was aborted, got status = HAILO_SHUTDOWN_EVENT_SIGNALED(57)
+[2026-12-03 12:09:50.854] [10370] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element EntryPushQEl0yolov8m_seg/input_layer1 has 0 frames in his Queue on destruction
+[2026-12-03 12:09:58.004] [10455] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:09:58.016] [10455] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:09:58.016] [10455] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:09:58.016] [10455] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:09:58.031] [10455] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:58.031] [10455] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:09:58.040] [10455] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:09:58.040] [10455] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:09:58.090] [10455] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 59.105945 milliseconds
+[2026-12-03 12:09:58.090] [10455] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 59.613373 milliseconds
+[2026-12-03 12:09:58.090] [10455] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 10493)
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.091] [10455] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:09:58.092] [10455] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.230872 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:09:58.092] [10455] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.250204 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:10:02.888] [10455] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:10:02.889] [10455] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.005945 ms
+[2026-12-03 12:10:02.889] [10455] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.030352 ms
+[2026-12-03 12:10:02.889] [10455] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:10:02.889] [10455] [HailoRT] [info] [queue_elements.cpp:570] [execute_deactivate] enqueue() in element EntryPushQEl0yolov8m_seg/input_layer1 was aborted, got status = HAILO_SHUTDOWN_EVENT_SIGNALED(57)
+[2026-12-03 12:10:02.889] [10455] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element EntryPushQEl0yolov8m_seg/input_layer1 has 0 frames in his Queue on destruction
+[2026-12-03 12:11:01.465] [10862] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:11:01.476] [10862] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:11:01.476] [10862] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:11:01.476] [10862] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:11:01.487] [10862] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:11:01.487] [10862] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:11:01.496] [10862] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:11:01.496] [10862] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 49.973189 milliseconds
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 50.426801 milliseconds
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:11:01.538] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 10955)
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.209667 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:11:01.539] [10862] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.224667 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:11:18.334] [10862] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:11:18.335] [10862] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.006629 ms
+[2026-12-03 12:11:18.335] [10862] [HailoRT] [info] [core_op.cpp:186] [deactivate] Deactivating took 0.03176 ms
+[2026-12-03 12:11:18.335] [10862] [HailoRT] [info] [async_infer_runner.cpp:86] [shutdown] Pipeline was aborted. Shutting it down
+[2026-12-03 12:11:18.335] [10862] [HailoRT] [info] [queue_elements.cpp:570] [execute_deactivate] enqueue() in element EntryPushQEl0yolov8m_seg/input_layer1 was aborted, got status = HAILO_SHUTDOWN_EVENT_SIGNALED(57)
+[2026-12-03 12:11:18.335] [10862] [HailoRT] [info] [queue_elements.cpp:46] [~BaseQueueElement] Queue element EntryPushQEl0yolov8m_seg/input_layer1 has 0 frames in his Queue on destruction
+[2026-12-03 12:14:42.035] [12063] [HailoRT] [info] [vdevice.cpp:535] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: NONE, multi_process_service: false
+[2026-12-03 12:14:42.048] [12063] [HailoRT] [info] [device.cpp:51] [Device] OS Version: Linux 6.18.29+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.29-1+rpt1 (2026-05-12) aarch64
+[2026-12-03 12:14:42.048] [12063] [HailoRT] [info] [control.cpp:113] [control__parse_identify_results] firmware_version is: 4.23.0
+[2026-12-03 12:14:42.048] [12063] [HailoRT] [info] [vdevice.cpp:682] [create] VDevice Infos: 0001:01:00.0
+[2026-12-03 12:14:42.059] [12063] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:14:42.059] [12063] [HailoRT] [info] [hef.cpp:1994] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolov8m_seg
+[2026-12-03 12:14:42.067] [12063] [HailoRT] [info] [internal_buffer_manager.cpp:77] [print_execution_results] Planned internal buffer memory: CMA=0 CMA-Desc=458752 Pinned=3459584. memory to edge layer usage factor is 1
+[2026-12-03 12:14:42.067] [12063] [HailoRT] [info] [internal_buffer_manager.cpp:86] [print_execution_results] Default Internal buffer planner executed successfully
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [device_internal.cpp:57] [configure] Configuring HEF took 47.542164 milliseconds
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [vdevice.cpp:780] [configure] Configuring HEF on VDevice took 47.990888 milliseconds
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [infer_model.cpp:417] [configure] Configuring network group 'yolov8m_seg' with params: batch size: 0, power mode: PERFORMANCE, latency: NONE
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [multi_io_elements.cpp:754] [create] Created (AsyncHwEl)
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [queue_elements.cpp:450] [create] Created (EntryPushQEl0yolov8m_seg/input_layer1 | timeout: 10s)
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl9AsyncHwEl)
+[2026-12-03 12:14:42.107] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl8AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl1AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl3AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl4AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl2AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl5AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl6AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl7AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [edge_elements.cpp:187] [create] Created (LastAsyncEl0AsyncHwEl)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] EntryPushQEl0yolov8m_seg/input_layer1 | inputs: user | outputs: AsyncHwEl(running in thread_id: 12122)
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] AsyncHwEl | inputs: EntryPushQEl0yolov8m_seg/input_layer1[0] | outputs: LastAsyncEl0AsyncHwEl LastAsyncEl1AsyncHwEl LastAsyncEl2AsyncHwEl LastAsyncEl3AsyncHwEl LastAsyncEl4AsyncHwEl LastAsyncEl5AsyncHwEl LastAsyncEl6AsyncHwEl LastAsyncEl7AsyncHwEl LastAsyncEl8AsyncHwEl LastAsyncEl9AsyncHwEl
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl0AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl1AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl2AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl3AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl4AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl5AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl6AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl7AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl8AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [pipeline.cpp:891] [print_deep_description] LastAsyncEl9AsyncHwEl | inputs: AsyncHwEl[0] | outputs: user
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.449612 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.
+[2026-12-03 12:14:42.108] [12063] [HailoRT] [info] [core_op.cpp:156] [activate] Activating yolov8m_seg took 0.465594 milliseconds. Note that the function is asynchronous and thus the network is not fully activated yet.

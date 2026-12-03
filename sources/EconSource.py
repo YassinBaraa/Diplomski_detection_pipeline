@@ -23,6 +23,31 @@ EXPOSURE_MS = None
 # Fisheye correction: 0 = crop to valid pixels, 1 = keep the whole field of view (black
 # edges). Changing it changes the corrected image's fx/fy/cx/cy.
 UNDISTORT_BALANCE = 0.0
+# Frames are returned mirrored left-right; ROTATE_CCW would first rotate them 90 deg
+# counter-clockwise (1280x720 -> 720x1280). Both are done after the fisheye correction,
+# which is calibrated on the unchanged image.
+ROTATE_CCW = False
+MIRROR = True
+
+
+def orient(frame):
+    """Apply ROTATE_CCW, then MIRROR."""
+    if ROTATE_CCW:
+        frame = cv2.rotate(frame, cv2.ROTATE_90_COUNTERCLOCKWISE)
+    if MIRROR:
+        frame = cv2.flip(frame, 1)
+    return frame
+
+
+def oriented_intrinsics(fx, fy, cx, cy, size):
+    """Intrinsics after orient() of an image of `size` (width, height)."""
+    width, height = size
+    if ROTATE_CCW:  # pixel (x, y) moves to (y, width - 1 - x)
+        fx, fy, cx, cy = fy, fx, cy, width - 1 - cx
+        width, height = height, width
+    if MIRROR:  # pixel (x, y) moves to (width - 1 - x, y)
+        cx = width - 1 - cx
+    return fx, fy, cx, cy
 
 
 def _resolve_device():
@@ -62,11 +87,13 @@ class EconSource(FrameSource):
     natively. Sizes outside this list are silently replaced by the driver.
 
     read() returns fisheye-corrected frames once calibrate_camera.py has written
-    its calibration file; undistort=False gives the raw frames.
+    its calibration file, then oriented (orient()). undistort=False,
+    oriented=False give the raw frames.
     """
 
     def __init__(self, device=None, width=FRAME_WIDTH, height=FRAME_HEIGHT, fps=FPS, exposure_ms=EXPOSURE_MS,
-                 undistort=True):
+                 undistort=True, oriented=True):
+        self.oriented = oriented
         self.device = device if device is not None else _resolve_device()
         self.cap = cv2.VideoCapture(self.device, cv2.CAP_V4L2)
         if not self.cap.isOpened():
@@ -102,6 +129,13 @@ class EconSource(FrameSource):
         print(f"[EconSource] Opened {self.device!r} at {actual_w}x{actual_h}")
 
         self.undistorter = self._load_undistorter((actual_w, actual_h)) if undistort else None
+        if self.undistorter is not None:
+            intrinsics = self.undistorter.intrinsics()
+            if oriented:
+                intrinsics = oriented_intrinsics(*intrinsics, self.undistorter.size)
+            print("[EconSource] Fisheye correction on: fx={:.1f} fy={:.1f} cx={:.1f} cy={:.1f}".format(*intrinsics))
+        if oriented:
+            print(f"[EconSource] Rotate 90 deg CCW: {ROTATE_CCW}, mirror: {MIRROR}")
 
     @staticmethod
     def _load_undistorter(size):
@@ -118,8 +152,6 @@ class EconSource(FrameSource):
             print(f"[EconSource] WARNING: fisheye calibration is for {undistorter.size}, camera gives "
                   f"{size}, frames are NOT corrected")
             return None
-        fx, fy, cx, cy = undistorter.intrinsics()
-        print(f"[EconSource] Fisheye correction on: fx={fx:.1f} fy={fy:.1f} cx={cx:.1f} cy={cy:.1f}")
         return undistorter
 
     def read(self):
@@ -129,9 +161,15 @@ class EconSource(FrameSource):
         t_frame = time.monotonic()
         if not ret or frame is None:
             return False, None, None
+        return True, self.process(frame), {"t_frame": t_frame}
+
+    def process(self, frame):
+        """What read() does to a captured frame: fisheye correction, then orient()."""
         if self.undistorter is not None:
             frame = self.undistorter(frame)
-        return True, frame, {"t_frame": t_frame}
+        if self.oriented:
+            frame = orient(frame)
+        return frame
 
     def release(self):
         self.cap.release()

@@ -13,7 +13,8 @@ class CandidateVisualizer(Stage):
             return ctx
 
         try:
-            vis = cv2.resize(ctx.frame.copy(), (640, 384))
+            portrait = ctx.frame.shape[0] > ctx.frame.shape[1]
+            vis = cv2.resize(ctx.frame.copy(), (384, 640) if portrait else (640, 384))
             if vis.ndim == 2:
                 vis = cv2.cvtColor(vis, cv2.COLOR_GRAY2BGR)
 

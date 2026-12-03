@@ -103,6 +103,9 @@ def main():
         logger.error(f"Pipeline error: {e}", exc_info=True)
     finally:
         source.release()
+        # The process hangs on exit while the Hailo device is still open
+        if hasattr(detector, "release"):
+            detector.release()
         cv2.destroyAllWindows()
         logger.info(f"Pipeline complete. Processed {frame_count} frames total")
 

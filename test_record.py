@@ -131,17 +131,22 @@ def run_mp4_stage(video, idx, name, stages, vis_fn, detector):
     tracker = build_tracker(detector, TRACKING)
     postprocessor = PostProcessor(stages)
     pipeline = DetectionPipeline(source, detector, tracker, postprocessor)
-    writer = create_writer(out_path, VIS_W, VIS_H, fps)
+    writer = None
     frame_count = 0
     try:
         for ctx in pipeline.run():
             vis = vis_fn(ctx)
-            vis = cv2.resize(vis, (VIS_W, VIS_H))
+            portrait = ctx.frame.shape[0] > ctx.frame.shape[1]
+            size = (VIS_H, VIS_W) if portrait else (VIS_W, VIS_H)
+            vis = cv2.resize(vis, size)
+            if writer is None:
+                writer = create_writer(out_path, *size, fps)
             add_label(vis, f"Stage {idx}: {name}")
             writer.write(vis)
             frame_count += 1
     finally:
-        writer.release()
+        if writer is not None:
+            writer.release()
         source.release()
     logger.info(f"Stage {idx} ({name}): {frame_count} frames saved → {out_path}")
 

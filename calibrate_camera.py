@@ -22,7 +22,7 @@ import numpy as np
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
-from sources.EconSource import EconSource, UNDISTORT_BALANCE
+from sources.EconSource import EconSource, UNDISTORT_BALANCE, orient, oriented_intrinsics
 from sources.fisheye import ECON_CALIB_PATH, FisheyeUndistorter
 
 # ---- EDIT THESE -------------------------------------------------------------
@@ -43,7 +43,7 @@ def capture():
     IMG_DIR.mkdir(exist_ok=True)
     # Continue after the highest number, so deleting bad shots never causes an overwrite.
     n = max((int(p.stem) for p in IMG_DIR.glob("*.png") if p.stem.isdigit()), default=-1) + 1
-    source = EconSource(undistort=False)  # calibration needs the raw fisheye frames
+    source = EconSource(undistort=False, oriented=False)  # calibration needs the raw frames
     try:
         while True:
             ok, frame, _ = source.read()
@@ -116,7 +116,8 @@ def calibrate():
 def _print_intrinsics(und, balance):
     """The values for the IBVS side: it sees corrected frames, so new_K and no distortion."""
     print(f"\nCorrected image at balance {balance:.1f} -- for camera: in ibvs_perching's ibvs_params_rw.yaml:")
-    for name, value in zip(("fx", "fy", "cx", "cy"), und.intrinsics()):
+    intrinsics = oriented_intrinsics(*und.intrinsics(), und.size)
+    for name, value in zip(("fx", "fy", "cx", "cy"), intrinsics):
         print(f"  {name}: {value:.1f}")
 
 
@@ -125,13 +126,14 @@ def undistort():
         sys.exit(f"{ECON_CALIB_PATH} not found; run 'calibrate' first")
     balance = UNDISTORT_BALANCE
     und = FisheyeUndistorter.load(ECON_CALIB_PATH, balance)
-    source = EconSource(undistort=False)
+    source = EconSource(undistort=False, oriented=False)
     try:
         while True:
             ok, frame, _ = source.read()
             if not ok:
                 break
             out = und(frame)
+            out = orient(out)
             _label(out, f"balance {balance:.1f}  [ / ]  Q quit")
             cv2.imshow("undistorted", out)
             key = cv2.waitKey(1) & 0xFF
