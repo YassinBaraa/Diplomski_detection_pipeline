@@ -1,149 +1,156 @@
 #!/usr/bin/env python3
 """
-Camera intrinsic calibration (fx, fy, cx, cy + distortion) via a standard
-OpenCV checkerboard calibration. Defaults to the DSJ-3079-HE (DSJSource).
+Fisheye calibration of the e-con See3CAM_24CUG + live check of the correction.
 
-Print a checkerboard with CHECKERBOARD_COLS x CHECKERBOARD_ROWS *inner*
-corners -- e.g. OpenCV's standard sample pattern (9x6 inner corners, 10x7
-squares): https://github.com/opencv/opencv/blob/4.x/doc/pattern.png
-Any checkerboard works as long as CHECKERBOARD_COLS/ROWS below match it.
-The physical square size does NOT need to be measured: camera intrinsics
-(fx/fy/cx/cy) come from cross-view projective geometry, not absolute scale
--- it would only matter for recovering real-world pose/distance, which this
-script doesn't do.
+    python calibrate_camera.py capture     # grab checkerboard frames (SPACE = save, Q = quit)
+    python calibrate_camera.py calibrate   # solve K, D -> config/econ_fisheye.npz
+    python calibrate_camera.py undistort   # live corrected view ([ / ] = less/more crop, Q = quit)
 
-Usage:
-    python calibrate_camera.py
+Once config/econ_fisheye.npz exists, EconSource corrects every frame it returns.
+capture and undistort need a display.
 
-Hold the checkerboard in front of the camera. Once corners are drawn on it
-(green overlay), press SPACE to capture that pose, then move/tilt the board
-and capture again -- vary angle, distance, and position (corners in every
-part of the frame, not just the center) for a well-conditioned calibration.
-Press 'c' once you have at least MIN_CAPTURES to run calibration, or 'q' to
-quit without calibrating.
-
-Output: prints the camera matrix (fx, fy, cx, cy) and distortion
-coefficients -- including the exact <arg> lines to paste into
-ibvs_perching/launch/ibvs_udp.launch on the docker side -- and saves the
-full result to calibration_result.yaml next to this script.
+Take 20-40 shots: vary distance and tilt, and put the board in every part of the
+frame, especially the edges and corners, where the fisheye is strongest.
 """
+import argparse
 import sys
 from pathlib import Path
+
 import cv2
 import numpy as np
-import yaml
 
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 
-from sources.EconSource import EconSource
+from sources.EconSource import EconSource, UNDISTORT_BALANCE
+from sources.fisheye import ECON_CALIB_PATH, FisheyeUndistorter
 
-CHECKERBOARD_COLS = 9   # inner corners, not squares
-CHECKERBOARD_ROWS = 6
-MIN_CAPTURES = 15
+# ---- EDIT THESE -------------------------------------------------------------
+CB = (10, 7)       # INNER corners (cols, rows). calib.io 11x8-square board -> 10x7
+SQUARE = 0.015     # square size in meters (15 mm). Measure your print & adjust if needed
+# -----------------------------------------------------------------------------
 
-OUTPUT_PATH = _HERE / "calibration_result.yaml"
+IMG_DIR = _HERE / "calib_imgs"
+MIN_IMAGES = 10
+FIND_FLAGS = cv2.CALIB_CB_ADAPTIVE_THRESH | cv2.CALIB_CB_NORMALIZE_IMAGE
 
 
-def main():
-    source = EconSource()
+def _label(img, text, color=(0, 255, 0)):
+    cv2.putText(img, text, (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.8, color, 2)
 
-    objp = np.zeros((CHECKERBOARD_ROWS * CHECKERBOARD_COLS, 3), np.float32)
-    objp[:, :2] = np.mgrid[0:CHECKERBOARD_COLS, 0:CHECKERBOARD_ROWS].T.reshape(-1, 2)
 
-    objpoints = []  # 3D points (arbitrary units -- see module docstring)
-    imgpoints = []  # 2D points (pixels)
-    frame_size = None
-
-    criteria = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.001)
-
-    print(f"[calibrate] Looking for a {CHECKERBOARD_COLS}x{CHECKERBOARD_ROWS} "
-          f"checkerboard (inner corners). SPACE to capture, 'c' to calibrate "
-          f"(need >= {MIN_CAPTURES}), 'q' to quit.")
-
+def capture():
+    IMG_DIR.mkdir(exist_ok=True)
+    # Continue after the highest number, so deleting bad shots never causes an overwrite.
+    n = max((int(p.stem) for p in IMG_DIR.glob("*.png") if p.stem.isdigit()), default=-1) + 1
+    source = EconSource(undistort=False)  # calibration needs the raw fisheye frames
     try:
         while True:
-            ret, frame, _ = source.read()
-            if not ret:
-                print("[calibrate] Camera read failed, stopping.")
+            ok, frame, _ = source.read()
+            if not ok:
                 break
-            frame_size = frame.shape[:2][::-1]  # (w, h)
-
             gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-            found, corners = cv2.findChessboardCorners(
-                gray, (CHECKERBOARD_COLS, CHECKERBOARD_ROWS),
-                cv2.CALIB_CB_ADAPTIVE_THRESH + cv2.CALIB_CB_NORMALIZE_IMAGE
-            )
-
-            display = frame.copy()
-            corners_refined = None
+            found, corners = cv2.findChessboardCorners(gray, CB, FIND_FLAGS | cv2.CALIB_CB_FAST_CHECK)
+            show = frame.copy()
             if found:
-                corners_refined = cv2.cornerSubPix(
-                    gray, corners, (11, 11), (-1, -1), criteria
-                )
-                cv2.drawChessboardCorners(
-                    display, (CHECKERBOARD_COLS, CHECKERBOARD_ROWS), corners_refined, found
-                )
-
-            cv2.putText(
-                display, f"captures: {len(objpoints)}/{MIN_CAPTURES}+  "
-                         f"{'BOARD FOUND (SPACE to capture)' if found else 'no board'}",
-                (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.7,
-                (0, 255, 0) if found else (0, 0, 255), 2,
-            )
-            cv2.imshow("Calibration", display)
-
+                cv2.drawChessboardCorners(show, CB, corners, found)
+            saved = len(list(IMG_DIR.glob("*.png")))
+            _label(show, f"saved {saved} | SPACE save | Q quit", (0, 255, 0) if found else (0, 0, 255))
+            cv2.imshow("capture", show)
             key = cv2.waitKey(1) & 0xFF
-            if key == ord(' ') and found:
-                objpoints.append(objp.copy())
-                imgpoints.append(corners_refined)
-                print(f"[calibrate] Captured pose {len(objpoints)}")
-            elif key == ord('c'):
-                break
-            elif key == ord('q'):
-                objpoints = []
+            if key == ord(" ") and found:
+                cv2.imwrite(str(IMG_DIR / f"{n:03d}.png"), frame)
+                n += 1
+            elif key == ord("q"):
                 break
     finally:
         source.release()
         cv2.destroyAllWindows()
 
-    if len(objpoints) < MIN_CAPTURES:
-        print(f"[calibrate] Only {len(objpoints)} captures (< {MIN_CAPTURES}), "
-              f"not calibrating. Re-run and capture more poses.")
-        return
 
-    print(f"[calibrate] Calibrating from {len(objpoints)} captures...")
-    rms, camera_matrix, dist_coeffs, rvecs, tvecs = cv2.calibrateCamera(
-        objpoints, imgpoints, frame_size, None, None
-    )
+def calibrate():
+    objp = np.zeros((1, CB[0] * CB[1], 3), np.float32)
+    objp[0, :, :2] = np.mgrid[0:CB[0], 0:CB[1]].T.reshape(-1, 2) * SQUARE
+    sub = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 30, 0.01)
 
-    fx = float(camera_matrix[0, 0])
-    fy = float(camera_matrix[1, 1])
-    cx = float(camera_matrix[0, 2])
-    cy = float(camera_matrix[1, 2])
+    objpts, imgpts, names, size = [], [], [], None
+    for p in sorted(IMG_DIR.glob("*.png")):
+        gray = cv2.imread(str(p), cv2.IMREAD_GRAYSCALE)
+        if size is not None and gray.shape[::-1] != size:
+            sys.exit(f"{p.name} is {gray.shape[::-1]}, others are {size}: don't mix resolutions")
+        size = gray.shape[::-1]
+        found, corners = cv2.findChessboardCorners(gray, CB, FIND_FLAGS)
+        if not found:
+            print("skip (no board):", p.name)
+            continue
+        corners = cv2.cornerSubPix(gray, corners, (3, 3), (-1, -1), sub)
+        objpts.append(objp)
+        imgpts.append(corners.reshape(1, -1, 2))
+        names.append(p.name)
 
-    print(f"\n[calibrate] RMS reprojection error: {rms:.4f} px "
-          f"({'good' if rms < 0.5 else 'high -- consider recapturing with more/better poses'})")
-    print(f"[calibrate] Resolution: {frame_size[0]}x{frame_size[1]}")
-    print(f"[calibrate] fx={fx:.2f} fy={fy:.2f} cx={cx:.2f} cy={cy:.2f}")
-    print(f"[calibrate] distortion coeffs (k1,k2,p1,p2,k3): {dist_coeffs.flatten().tolist()}")
-    print(f"\n[calibrate] For ibvs_perching/launch/ibvs_udp.launch:")
-    print(f'  <arg name="cx" default="{cx:.1f}"/>')
-    print(f'  <arg name="cy" default="{cy:.1f}"/>')
-    print(f'  <arg name="fx" default="{fx:.1f}"/>')
-    print(f'  <arg name="fy" default="{fy:.1f}"/>')
+    if len(objpts) < MIN_IMAGES:
+        sys.exit(f"only {len(objpts)} usable images in {IMG_DIR} (need >= {MIN_IMAGES}); run 'capture' first")
 
-    result = {
-        "resolution": {"width": int(frame_size[0]), "height": int(frame_size[1])},
-        "camera_matrix": {"fx": fx, "fy": fy, "cx": cx, "cy": cy},
-        "distortion_coefficients": dist_coeffs.flatten().tolist(),
-        "rms_reprojection_error_px": float(rms),
-        "n_captures": len(objpoints),
-    }
-    with open(OUTPUT_PATH, "w") as f:
-        yaml.dump(result, f, default_flow_style=False)
-    print(f"\n[calibrate] Saved to {OUTPUT_PATH}")
+    print(f"using {len(objpts)} images, size {size}")
+    flags = cv2.fisheye.CALIB_RECOMPUTE_EXTRINSIC | cv2.fisheye.CALIB_FIX_SKEW
+    crit = (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 100, 1e-6)
+    rms, K, D, rvecs, tvecs = cv2.fisheye.calibrate(
+        objpts, imgpts, size, np.zeros((3, 3)), np.zeros((4, 1)), flags=flags, criteria=crit)
+
+    # per-image error so you can delete bad shots and re-run
+    for name, o, i, r, t in zip(names, objpts, imgpts, rvecs, tvecs):
+        proj, _ = cv2.fisheye.projectPoints(o, r, t, K, D)
+        err = np.sqrt(np.mean(np.sum((proj - i) ** 2, axis=2)))
+        print(f"  {err:5.2f} px  {name}{'   <-- consider deleting' if err > 1.0 else ''}")
+
+    print(f"\nRMS = {rms:.3f} px  (aim for < 0.5)\nK =\n{K}\nD = {D.ravel()}")
+    try:
+        und = FisheyeUndistorter(K, D, size, UNDISTORT_BALANCE)
+    except ValueError as e:
+        sys.exit(f"NOT saved: {e}")
+    np.savez(ECON_CALIB_PATH, K=K, D=D, size=np.array(size))
+    print("saved", ECON_CALIB_PATH)
+    _print_intrinsics(und, UNDISTORT_BALANCE)
+
+
+def _print_intrinsics(und, balance):
+    """The values for the IBVS side: it sees corrected frames, so new_K and no distortion."""
+    print(f"\nCorrected image at balance {balance:.1f} -- for camera: in ibvs_perching's ibvs_params_rw.yaml:")
+    for name, value in zip(("fx", "fy", "cx", "cy"), und.intrinsics()):
+        print(f"  {name}: {value:.1f}")
+
+
+def undistort():
+    if not ECON_CALIB_PATH.exists():
+        sys.exit(f"{ECON_CALIB_PATH} not found; run 'calibrate' first")
+    balance = UNDISTORT_BALANCE
+    und = FisheyeUndistorter.load(ECON_CALIB_PATH, balance)
+    source = EconSource(undistort=False)
+    try:
+        while True:
+            ok, frame, _ = source.read()
+            if not ok:
+                break
+            out = und(frame)
+            _label(out, f"balance {balance:.1f}  [ / ]  Q quit")
+            cv2.imshow("undistorted", out)
+            key = cv2.waitKey(1) & 0xFF
+            if key in (ord("["), ord("]")):
+                step = 0.1 if key == ord("]") else -0.1
+                balance = round(min(1.0, max(0.0, balance + step)), 1)
+                und = FisheyeUndistorter.load(ECON_CALIB_PATH, balance)
+            elif key == ord("q"):
+                break
+    finally:
+        source.release()
+        cv2.destroyAllWindows()
+    _print_intrinsics(und, balance)
+    if balance != UNDISTORT_BALANCE:
+        print(f"To use this in the pipeline, set UNDISTORT_BALANCE = {balance} in sources/EconSource.py")
 
 
 if __name__ == "__main__":
-    main()
+    commands = {"capture": capture, "calibrate": calibrate, "undistort": undistort}
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=commands, nargs="?", default="capture")
+    commands[parser.parse_args().command]()

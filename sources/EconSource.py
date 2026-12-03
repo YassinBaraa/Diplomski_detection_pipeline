@@ -3,6 +3,7 @@ import subprocess
 import time
 import cv2
 from sources.FrameSource import FrameSource
+from sources.fisheye import ECON_CALIB_PATH, FisheyeUndistorter
 
 # /dev/videoN numbering isn't guaranteed to survive a reboot/replug, but udev's
 # by-id symlink is -- falls back to DEVICE_FALLBACK if no by-id match is found
@@ -16,9 +17,12 @@ FRAME_HEIGHT = 720
 # silently substitutes 1280x720 for it). Lag from frames queueing in V4L2 is
 # prevented by CAP_PROP_BUFFERSIZE below, not by the FPS value.
 FPS = 60
-# Fixed manual exposure (ms); None = the camera's own auto-exposure, which has no
+# Manual exposure in ms, or None = the camera's own auto-exposure (current default; it has no
 # ceiling and drops the frame rate in dim light. Auto-exposure with a ceiling is TODO.
-EXPOSURE_MS = 5.0
+EXPOSURE_MS = None
+# Fisheye correction: 0 = crop to valid pixels, 1 = keep the whole field of view (black
+# edges). Changing it changes the corrected image's fx/fy/cx/cy.
+UNDISTORT_BALANCE = 0.0
 
 
 def _resolve_device():
@@ -56,9 +60,13 @@ class EconSource(FrameSource):
     1280x720@60/120, 1920x1080@60, 1920x1200@55-60; MJPG also 1080p@120).
     MJPG is used since it keeps the USB bandwidth low and OpenCV decodes it
     natively. Sizes outside this list are silently replaced by the driver.
+
+    read() returns fisheye-corrected frames once calibrate_camera.py has written
+    its calibration file; undistort=False gives the raw frames.
     """
 
-    def __init__(self, device=None, width=FRAME_WIDTH, height=FRAME_HEIGHT, fps=FPS, exposure_ms=EXPOSURE_MS):
+    def __init__(self, device=None, width=FRAME_WIDTH, height=FRAME_HEIGHT, fps=FPS, exposure_ms=EXPOSURE_MS,
+                 undistort=True):
         self.device = device if device is not None else _resolve_device()
         self.cap = cv2.VideoCapture(self.device, cv2.CAP_V4L2)
         if not self.cap.isOpened():
@@ -93,6 +101,27 @@ class EconSource(FrameSource):
                   f"gave {actual_w}x{actual_h} (not a supported mode)")
         print(f"[EconSource] Opened {self.device!r} at {actual_w}x{actual_h}")
 
+        self.undistorter = self._load_undistorter((actual_w, actual_h)) if undistort else None
+
+    @staticmethod
+    def _load_undistorter(size):
+        """None (raw frames, with a warning) if there is no calibration for this size."""
+        if not ECON_CALIB_PATH.exists():
+            print(f"[EconSource] WARNING: no fisheye calibration ({ECON_CALIB_PATH}), frames are NOT corrected")
+            return None
+        try:
+            undistorter = FisheyeUndistorter.load(ECON_CALIB_PATH, UNDISTORT_BALANCE)
+        except ValueError as e:
+            print(f"[EconSource] WARNING: {e}, frames are NOT corrected")
+            return None
+        if undistorter.size != size:
+            print(f"[EconSource] WARNING: fisheye calibration is for {undistorter.size}, camera gives "
+                  f"{size}, frames are NOT corrected")
+            return None
+        fx, fy, cx, cy = undistorter.intrinsics()
+        print(f"[EconSource] Fisheye correction on: fx={fx:.1f} fy={fy:.1f} cx={cx:.1f} cy={cy:.1f}")
+        return undistorter
+
     def read(self):
         ret, frame = self.cap.read()
         # Grab time on this computer's monotonic clock, taken before any processing
@@ -100,6 +129,8 @@ class EconSource(FrameSource):
         t_frame = time.monotonic()
         if not ret or frame is None:
             return False, None, None
+        if self.undistorter is not None:
+            frame = self.undistorter(frame)
         return True, frame, {"t_frame": t_frame}
 
     def release(self):

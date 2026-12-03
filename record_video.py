@@ -45,7 +45,7 @@ def make_source(cfg):
             width=cfg.get("econ.resolution_width", 1280),
             height=cfg.get("econ.resolution_height", 720),
             fps=cfg.get("econ.fps", 60),
-            exposure_ms=cfg.get("econ.exposure_ms", 5.0),
+            exposure_ms=cfg.get("econ.exposure_ms"),
         )
     if source_type == "dsj":
         from sources.DSJSource import DSJSource

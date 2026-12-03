@@ -27,7 +27,7 @@ econ:
   resolution_width: 1280
   resolution_height: 720
   fps: 60
-  exposure_ms: 5.0    # fixed manual exposure in ms (camera range 0..1000); null = camera auto (can drop fps in dim light)
+  exposure_ms: null   # null = camera auto-exposure (can drop fps in dim light); a number = fixed manual exposure in ms (camera range 0..1000)
 
 # DSJ-3079-HE USB camera (if source type is "dsj") -- standard UVC device,
 # resolved by udev by-id path (see sources/DSJSource.py); device/width/height/fps

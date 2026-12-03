@@ -96,6 +96,19 @@ metadata-only (`v4l2-ctl -d <dev> --list-formats-ext` shows which is which;
 the capture node lists MJPG/YUYV formats, the metadata node lists none).
 `DSJSource` always opens the capture node.
 
+## e-con fisheye correction
+
+```bash
+python calibrate_camera.py capture     # checkerboard shots -> calib_imgs/
+python calibrate_camera.py calibrate   # -> config/econ_fisheye.npz
+python calibrate_camera.py undistort   # live check
+```
+
+Once `config/econ_fisheye.npz` exists, `EconSource.read()` returns corrected frames
+(including in `record_video.py`). Without it, or at another resolution, it warns and
+returns raw frames. Anything converting pixels to angles must use the corrected
+image's `fx/fy/cx/cy` (printed by `calibrate` and at camera start), with zero distortion.
+
 ## NiclaSource
 
 Reads JPEG frames and ToF distance from an Arduino Nicla Vision over USB serial (`/dev/ttyACM0`, 115200 baud).
