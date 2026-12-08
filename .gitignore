@@ -7,3 +7,4 @@ __pycache__/
 /detection_test
 recordings/
 calib_imgs/
+model/yolo26m_seg.hef

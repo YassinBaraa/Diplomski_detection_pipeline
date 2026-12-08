@@ -1,9 +1,9 @@
 import numpy as np
 import cv2
-from hailo_platform import VDevice
+from hailo_platform import VDevice, FormatType
 from detectors.Detector import Detector
 
-HEF_PATH    = "model/yolov8_segmentation.hef"
+HEF_PATH    = "model/yolo26m_seg.hef"
 CONF_THRESH = 0.5
 INPUT_SIZE  = 640
 LETTERBOX_GREY = 114   # the grey YOLOv8 pads with in training
@@ -35,10 +35,11 @@ class HailoSegDetector(Detector):
         # Keep the context manager: release() must __exit__ it before closing the device
         self._configured_cm  = self._infer_model.configure()
         self._configured     = self._configured_cm.__enter__()
-        self._configured.activate()
+        # no activate(): HailoRT 5's scheduler (on by default) activates by itself and refuses the call
 
+        # the Hailo-10H YOLO26 HEF gives 16-bit outputs, the Hailo-8 YOLOv8 one 8-bit
         self._out_bufs = {
-            o.name: np.empty(o.shape, dtype=np.uint8)
+            o.name: np.empty(o.shape, dtype=np.uint16 if o.format.type == FormatType.UINT16 else np.uint8)
             for o in self._infer_model.outputs
         }
         self._quant = {
@@ -125,7 +126,7 @@ class HailoSegDetector(Detector):
 
             if H == 160 and W == 160 and C == 32:
                 proto = arr.transpose(2, 0, 1)          # [32, 160, 160]
-            elif C == 64:
+            elif C in (4, 64):   # YOLO26: 4 edge distances; YOLOv8: 4x16 DFL bins
                 box_map[INPUT_SIZE // H] = arr
             elif C == 1:
                 cls_map[INPUT_SIZE // H] = arr[..., 0]
@@ -141,12 +142,14 @@ class HailoSegDetector(Detector):
             if stride not in box_map or stride not in cls_map:
                 continue
             box_raw = box_map[stride]
-            scores  = cls_map[stride]   # Hailo applies sigmoid inside HEF; values already in [0,1]
+            yolo26  = box_raw.shape[2] == 4
+            # YOLOv8 HEF applies the sigmoid itself; the YOLO26 HEF gives raw logits
+            scores  = _sigmoid(cls_map[stride]) if yolo26 else cls_map[stride]
             coeffs  = coeff_map.get(stride)
             H, W    = scores.shape
-            ltrb    = _dfl_decode(box_raw)
+            ltrb    = box_raw if yolo26 else _dfl_decode(box_raw)
 
-            # YOLOv8 measures the box edges from the cell's centre (cell + 0.5), not its corner
+            # YOLOv8/YOLO26 measure the box edges from the cell's centre (cell + 0.5), not its corner
             gy, gx = np.meshgrid(np.arange(H) + 0.5, np.arange(W) + 0.5, indexing='ij')
 
             # network input pixels -> photo pixels (undo the letterbox)

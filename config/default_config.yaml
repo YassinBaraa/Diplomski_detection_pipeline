@@ -9,7 +9,7 @@ source:
 # Detector Configuration
 detector:
   type: "hailo_seg"  # "yolo_seg" or "hailo_seg"
-  model_path: "model/yolov8_segmentation.hef"
+  model_path: "model/yolo26m_seg.hef"
   confidence_threshold: 0.5
 
 # e-con See3CAM_24CUG USB camera (if source type is "econ") -- UVC, global shutter,

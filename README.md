@@ -56,7 +56,7 @@ detection_pipeline/
 │   └── NiclaSource.py               # Nicla Vision: OV5647 camera + VL53L1X ToF over USB serial
 ├── detectors/
 │   ├── Detector.py
-│   ├── HailoSegDetector.py          # Hailo-8 accelerated YOLOv8-seg inference (.hef)
+│   ├── HailoSegDetector.py          # AI HAT+ 2 (Hailo-10H) YOLO26-seg inference (.hef)
 │   ├── YOLOBranchSeg.py             # YOLOv8-seg via ultralytics (.pt)
 │   └── YOLOBranchDet.py             # YOLOv8 detection-only variant
 ├── trackers/
@@ -73,7 +73,7 @@ detection_pipeline/
 │       ├── WarmupFinalPoint.py      # Warmup → hierarchical clustering → final_point lock
 │       └── CandidateVisualizer.py
 └── model/
-    └── yolov8_segmentation.hef      # Hailo-compiled model (place here)
+    └── yolo26m_seg.hef              # Hailo-10H-compiled model (place here)
 ```
 
 ---
@@ -108,8 +108,8 @@ Once `config/econ_fisheye.npz` exists, `EconSource.read()` returns corrected fra
 returns raw frames. Anything converting pixels to angles must use the corrected
 image's `fx/fy/cx/cy` (printed by `calibrate` and at camera start), with zero distortion.
 
-`EconSource` then mirrors each frame left-right (`MIRROR`; `ROTATE_CCW` can also rotate
-it 90°, currently off). Frames are 1280x720 and the intrinsics are those of that final
+`EconSource` then mirrors each frame left-right (`MIRROR`) and rotates it 90° clockwise
+(`ROTATE_CW`). Frames are 720x1280 (portrait) and the intrinsics are those of that final
 image.
 
 ## NiclaSource
@@ -137,7 +137,7 @@ sudo udevadm control --reload-rules
 
 ## HailoSegDetector
 
-Runs YOLOv8-seg on Hailo-8 via `hailo_platform.VDevice`. Decodes raw output tensors: DFL box regression, sigmoid class scores, and mask coefficients. Post-processing (NMS) runs on CPU. Requires `hailort >= 4.23`.
+Runs YOLO26-seg on the AI HAT+ 2 (Hailo-10H) via `hailo_platform.VDevice`. Decodes raw output tensors: box edge distances (or DFL bins for an older YOLOv8 HEF), class scores, and mask coefficients. Post-processing (NMS) runs on CPU. Requires `hailo-h10-all` (HailoRT 5.x).
 
 ---
 
@@ -165,8 +165,8 @@ Runs YOLOv8-seg on Hailo-8 via `hailo_platform.VDevice`. Decodes raw output tens
 ```bash
 pip install ultralytics supervision opencv-python numpy scipy scikit-image pyserial
 
-# Hailo-8
-pip install hailo_platform   # also requires hailort system package (4.23+)
+# AI HAT+ 2 (Hailo-10H): HailoRT and its Python binding come from apt
+sudo apt install -y dkms hailo-h10-all   # replaces hailo-all (Hailo-8); reboot after
 
 # RPi camera
 pip install picamera2
@@ -181,6 +181,6 @@ python test_record.py   # record output to video
 
 ## Platform
 
-- **Inference**: Hailo-8 AI HAT on Raspberry Pi 5 (hailort 4.23)
+- **Inference**: AI HAT+ 2 (Hailo-10H) on Raspberry Pi 5 (HailoRT 5.1)
 - **Camera**: DSJ-3079-HE USB UVC camera (default); Arduino Nicla Vision (OV5647 + VL53L1X ToF) also supported
 - **Fallback**: `.pt` YOLOv8 model via `YOLOBranchSeg` (no Hailo required)

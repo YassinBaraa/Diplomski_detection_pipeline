@@ -23,30 +23,29 @@ EXPOSURE_MS = None
 # Fisheye correction: 0 = crop to valid pixels, 1 = keep the whole field of view (black
 # edges). Changing it changes the corrected image's fx/fy/cx/cy.
 UNDISTORT_BALANCE = 0.0
-# Frames are returned mirrored left-right; ROTATE_CCW would first rotate them 90 deg
-# counter-clockwise (1280x720 -> 720x1280). Both are done after the fisheye correction,
-# which is calibrated on the unchanged image.
-ROTATE_CCW = False
+# Frames are returned mirrored left-right, then rotated 90 deg clockwise (1280x720 ->
+# 720x1280). Both are done after the fisheye correction, which is calibrated on the
+# unchanged image.
 MIRROR = True
+ROTATE_CW = True
 
 
 def orient(frame):
-    """Apply ROTATE_CCW, then MIRROR."""
-    if ROTATE_CCW:
-        frame = cv2.rotate(frame, cv2.ROTATE_90_COUNTERCLOCKWISE)
+    """Apply MIRROR, then ROTATE_CW."""
     if MIRROR:
         frame = cv2.flip(frame, 1)
+    if ROTATE_CW:
+        frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
     return frame
 
 
 def oriented_intrinsics(fx, fy, cx, cy, size):
     """Intrinsics after orient() of an image of `size` (width, height)."""
     width, height = size
-    if ROTATE_CCW:  # pixel (x, y) moves to (y, width - 1 - x)
-        fx, fy, cx, cy = fy, fx, cy, width - 1 - cx
-        width, height = height, width
     if MIRROR:  # pixel (x, y) moves to (width - 1 - x, y)
         cx = width - 1 - cx
+    if ROTATE_CW:  # pixel (x, y) moves to (height - 1 - y, x)
+        fx, fy, cx, cy = fy, fx, height - 1 - cy, cx
     return fx, fy, cx, cy
 
 
@@ -135,7 +134,7 @@ class EconSource(FrameSource):
                 intrinsics = oriented_intrinsics(*intrinsics, self.undistorter.size)
             print("[EconSource] Fisheye correction on: fx={:.1f} fy={:.1f} cx={:.1f} cy={:.1f}".format(*intrinsics))
         if oriented:
-            print(f"[EconSource] Rotate 90 deg CCW: {ROTATE_CCW}, mirror: {MIRROR}")
+            print(f"[EconSource] Mirror: {MIRROR}, rotate 90 deg CW: {ROTATE_CW}")
 
     @staticmethod
     def _load_undistorter(size):
