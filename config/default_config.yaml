@@ -10,7 +10,7 @@ source:
 detector:
   type: "hailo_seg"  # "yolo_seg" or "hailo_seg"
   model_path: "model/yolo26m_seg.hef"
-  confidence_threshold: 0.5
+  confidence_threshold: 0.3
 
 # e-con See3CAM_24CUG USB camera (if source type is "econ") -- UVC, global shutter,
 # MJPG 1280x720@60 / 1920x1080@60 / 1920x1200@55 (see sources/EconSource.py).
@@ -31,7 +31,7 @@ dsj:
 
 # Tracking: ByteTrack hysteresis + Kalman coasting (used by main.py and test_record.py)
 tracking:
-  track_activation_threshold: 0.5   # min conf to START a track (lower-conf dets only keep one alive)
+  track_activation_threshold: 0.3   # min conf to START a track (lower-conf dets only keep one alive)
   lost_track_buffer: 30
   minimum_consecutive_frames: 1
   coast_frames: 0                   # Kalman-coast lost tracks this many frames (0 = off, implementation kept in trackers/TrackCoaster.py)
