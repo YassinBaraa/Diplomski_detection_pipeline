@@ -1563,3 +1563,39 @@
 [2026-12-08 09:36:08.618] [6176] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
 [2026-12-08 09:36:08.946] [6176] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
 [2026-12-08 09:36:08.946] [6176] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:36:39.571] [6418] [HailoRT] [info] [vdevice.cpp:227] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: ROUND_ROBIN, multi_process_service: false
+[2026-12-08 09:36:39.604] [6418] [HailoRT] [info] [device.cpp:53] [Device] OS Version: Linux 6.18.65+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64
+[2026-12-08 09:36:39.718] [6418] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:36:39.718] [6418] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:36:40.044] [6418] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:36:40.045] [6418] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:37:40.126] [6868] [HailoRT] [info] [vdevice.cpp:227] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: ROUND_ROBIN, multi_process_service: false
+[2026-12-08 09:37:40.147] [6868] [HailoRT] [info] [device.cpp:53] [Device] OS Version: Linux 6.18.65+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64
+[2026-12-08 09:37:40.266] [6868] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:37:40.266] [6868] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:37:40.594] [6868] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:37:40.594] [6868] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:07.633] [7013] [HailoRT] [info] [vdevice.cpp:227] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: ROUND_ROBIN, multi_process_service: false
+[2026-12-08 09:38:07.655] [7013] [HailoRT] [info] [device.cpp:53] [Device] OS Version: Linux 6.18.65+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64
+[2026-12-08 09:38:07.770] [7013] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:07.770] [7013] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:08.096] [7013] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:08.096] [7013] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:47.868] [7349] [HailoRT] [info] [vdevice.cpp:227] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: ROUND_ROBIN, multi_process_service: false
+[2026-12-08 09:38:47.890] [7349] [HailoRT] [info] [device.cpp:53] [Device] OS Version: Linux 6.18.65+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64
+[2026-12-08 09:38:48.004] [7349] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:48.004] [7349] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:48.332] [7349] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:38:48.332] [7349] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:40:36.038] [8075] [HailoRT] [info] [vdevice.cpp:227] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: ROUND_ROBIN, multi_process_service: false
+[2026-12-08 09:40:36.072] [8075] [HailoRT] [info] [device.cpp:53] [Device] OS Version: Linux 6.18.65+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64
+[2026-12-08 09:40:36.186] [8075] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:40:36.186] [8075] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:40:36.512] [8075] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:40:36.512] [8075] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:41:30.589] [8452] [HailoRT] [info] [vdevice.cpp:227] [create] Creating vdevice with params: device_count: 1, scheduling_algorithm: ROUND_ROBIN, multi_process_service: false
+[2026-12-08 09:41:30.612] [8452] [HailoRT] [info] [device.cpp:53] [Device] OS Version: Linux 6.18.65+rpt-rpi-2712 #1 SMP PREEMPT Debian 1:6.18.65-1+rpt1 (2026-11-27) aarch64
+[2026-12-08 09:41:30.727] [8452] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:41:30.727] [8452] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:41:31.053] [8452] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg
+[2026-12-08 09:41:31.053] [8452] [HailoRT] [info] [hef.cpp:1963] [get_network_group_and_network_name] No name was given. Addressing all networks of default network_group: yolo26m_seg

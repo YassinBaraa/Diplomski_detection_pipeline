@@ -108,9 +108,10 @@ Once `config/econ_fisheye.npz` exists, `EconSource.read()` returns corrected fra
 returns raw frames. Anything converting pixels to angles must use the corrected
 image's `fx/fy/cx/cy` (printed by `calibrate` and at camera start), with zero distortion.
 
-`EconSource` then mirrors each frame left-right (`MIRROR`) and rotates it 90° clockwise
-(`ROTATE_CW`). Frames are 720x1280 (portrait) and the intrinsics are those of that final
-image.
+`EconSource` then rotates each frame 90° counter-clockwise (`ROTATE`; `MIRROR` can also
+flip it left-right first, currently off: a camera image is never mirrored, it only looks
+so when viewed from in front of the lens). Frames are 720x1280 (portrait) and the
+intrinsics are those of that final image.
 
 ## NiclaSource
 

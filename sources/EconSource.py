@@ -23,19 +23,24 @@ EXPOSURE_MS = None
 # Fisheye correction: 0 = crop to valid pixels, 1 = keep the whole field of view (black
 # edges). Changing it changes the corrected image's fx/fy/cx/cy.
 UNDISTORT_BALANCE = 0.0
-# Frames are returned mirrored left-right, then rotated 90 deg clockwise (1280x720 ->
-# 720x1280). Both are done after the fisheye correction, which is calibrated on the
+# Frames are returned rotated 90 deg counter-clockwise (1280x720 -> 720x1280), not
+# mirrored: the camera's own image is never mirrored (an image looks mirrored only when
+# you look at it from in front of the lens, like a selfie). MIRROR flips left-right
+# before the rotation; ROTATE is cv2.ROTATE_90_CLOCKWISE, cv2.ROTATE_90_COUNTERCLOCKWISE
+# or None. Both are done after the fisheye correction, which is calibrated on the
 # unchanged image.
-MIRROR = True
-ROTATE_CW = True
+MIRROR = False
+ROTATE = cv2.ROTATE_90_COUNTERCLOCKWISE
+ROTATE_NAMES = {None: "none", cv2.ROTATE_90_CLOCKWISE: "90 deg CW",
+                cv2.ROTATE_90_COUNTERCLOCKWISE: "90 deg CCW"}
 
 
 def orient(frame):
-    """Apply MIRROR, then ROTATE_CW."""
+    """Apply MIRROR, then ROTATE."""
     if MIRROR:
         frame = cv2.flip(frame, 1)
-    if ROTATE_CW:
-        frame = cv2.rotate(frame, cv2.ROTATE_90_CLOCKWISE)
+    if ROTATE is not None:
+        frame = cv2.rotate(frame, ROTATE)
     return frame
 
 
@@ -44,8 +49,10 @@ def oriented_intrinsics(fx, fy, cx, cy, size):
     width, height = size
     if MIRROR:  # pixel (x, y) moves to (width - 1 - x, y)
         cx = width - 1 - cx
-    if ROTATE_CW:  # pixel (x, y) moves to (height - 1 - y, x)
+    if ROTATE == cv2.ROTATE_90_CLOCKWISE:  # pixel (x, y) moves to (height - 1 - y, x)
         fx, fy, cx, cy = fy, fx, height - 1 - cy, cx
+    elif ROTATE == cv2.ROTATE_90_COUNTERCLOCKWISE:  # pixel (x, y) moves to (y, width - 1 - x)
+        fx, fy, cx, cy = fy, fx, cy, width - 1 - cx
     return fx, fy, cx, cy
 
 
@@ -134,7 +141,7 @@ class EconSource(FrameSource):
                 intrinsics = oriented_intrinsics(*intrinsics, self.undistorter.size)
             print("[EconSource] Fisheye correction on: fx={:.1f} fy={:.1f} cx={:.1f} cy={:.1f}".format(*intrinsics))
         if oriented:
-            print(f"[EconSource] Mirror: {MIRROR}, rotate 90 deg CW: {ROTATE_CW}")
+            print(f"[EconSource] Mirror: {MIRROR}, rotate: {ROTATE_NAMES[ROTATE]}")
 
     @staticmethod
     def _load_undistorter(size):
