@@ -17,9 +17,11 @@ FRAME_HEIGHT = 720
 # silently substitutes 1280x720 for it). Lag from frames queueing in V4L2 is
 # prevented by CAP_PROP_BUFFERSIZE below, not by the FPS value.
 FPS = 60
-# Manual exposure in ms, or None = the camera's own auto-exposure (current default; it has no
-# ceiling and drops the frame rate in dim light. Auto-exposure with a ceiling is TODO.
-EXPOSURE_MS = None
+# Manual exposure in ms, or None = the camera's own auto-exposure. Auto has no ceiling and drops
+# the frame rate in dim light (2026-12-08: 30 fps in the lab flights, 15 fps in a dark room), so a
+# fixed 8 ms is used: 60 fps always. GAIN (1..40) is applied with a manual exposure only.
+EXPOSURE_MS = 8.0
+GAIN = 8
 # Fisheye correction: 0 = crop to valid pixels, 1 = keep the whole field of view (black
 # edges). Changing it changes the corrected image's fx/fy/cx/cy.
 UNDISTORT_BALANCE = 0.0
@@ -117,7 +119,8 @@ class EconSource(FrameSource):
         if exposure_ms is None:
             _v4l2_ctl(self.device, "auto_exposure=0")
         else:
-            _v4l2_ctl(self.device, "auto_exposure=1", f"exposure_time_absolute={int(round(exposure_ms * 10))}")
+            _v4l2_ctl(self.device, "auto_exposure=1", f"exposure_time_absolute={int(round(exposure_ms * 10))}",
+                      f"gain={GAIN}")
         # Keep V4L2's internal queue at 1 frame: the pipeline (detection +
         # tracking + recording) can't sustain the camera's native rate, and
         # without this the queue backs up silently -- read() keeps returning
@@ -135,6 +138,10 @@ class EconSource(FrameSource):
         print(f"[EconSource] Opened {self.device!r} at {actual_w}x{actual_h}")
 
         self.undistorter = self._load_undistorter((actual_w, actual_h)) if undistort else None
+        # orient() applied to the correction tables once = correction and orientation in one remap
+        self._maps = None
+        if self.undistorter is not None and oriented:
+            self._maps = [orient(m).copy() for m in self.undistorter.maps()]
         if self.undistorter is not None:
             intrinsics = self.undistorter.intrinsics()
             if oriented:
@@ -171,6 +178,8 @@ class EconSource(FrameSource):
 
     def process(self, frame):
         """What read() does to a captured frame: fisheye correction, then orient()."""
+        if self._maps is not None:
+            return cv2.remap(frame, *self._maps, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
         if self.undistorter is not None:
             frame = self.undistorter(frame)
         if self.oriented:

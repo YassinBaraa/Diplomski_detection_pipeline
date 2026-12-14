@@ -50,6 +50,9 @@ class FisheyeUndistorter:
         return cv2.remap(frame, self._map1, self._map2, cv2.INTER_LINEAR,
                          borderMode=cv2.BORDER_CONSTANT)
 
+    def maps(self):
+        return self._map1, self._map2
+
     def intrinsics(self):
         """(fx, fy, cx, cy) of the corrected image."""
         k = self.new_K
