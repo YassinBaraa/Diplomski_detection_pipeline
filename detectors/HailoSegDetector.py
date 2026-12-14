@@ -1,9 +1,13 @@
+import os
+from pathlib import Path
 import numpy as np
 import cv2
 from hailo_platform import VDevice, FormatType
 from detectors.Detector import Detector
 
-HEF_PATH    = "model/yolo26m_seg.hef"
+# swap models without editing code: DETECTOR_MODEL=yolo26m (yolo11s, yolo11m, yolo26s, yolo26m, yolo26l)
+MODEL       = os.environ.get("DETECTOR_MODEL", "yolo26s")
+HEF_PATH    = str(Path(__file__).resolve().parent.parent / "model" / f"{MODEL}_seg.hef")
 CONF_THRESH = 0.5
 INPUT_SIZE  = 640
 LETTERBOX_GREY = 114   # the grey YOLOv8 pads with in training
@@ -37,7 +41,7 @@ class HailoSegDetector(Detector):
         self._configured     = self._configured_cm.__enter__()
         # no activate(): HailoRT 5's scheduler (on by default) activates by itself and refuses the call
 
-        # the Hailo-10H YOLO26 HEF gives 16-bit outputs, the Hailo-8 YOLOv8 one 8-bit
+        # the YOLO26 HEFs give 16-bit outputs, the YOLO11 and YOLOv8 ones 8-bit
         self._out_bufs = {
             o.name: np.empty(o.shape, dtype=np.uint16 if o.format.type == FormatType.UINT16 else np.uint8)
             for o in self._infer_model.outputs
@@ -143,7 +147,7 @@ class HailoSegDetector(Detector):
                 continue
             box_raw = box_map[stride]
             yolo26  = box_raw.shape[2] == 4
-            # YOLOv8 HEF applies the sigmoid itself; the YOLO26 HEF gives raw logits
+            # YOLOv8/YOLO11 HEFs apply the sigmoid themselves; the YOLO26 HEF gives raw logits
             scores  = _sigmoid(cls_map[stride]) if yolo26 else cls_map[stride]
             coeffs  = coeff_map.get(stride)
             H, W    = scores.shape

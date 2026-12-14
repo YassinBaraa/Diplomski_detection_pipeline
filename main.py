@@ -39,7 +39,7 @@ def main():
 
     try:
         source = EconSource()
-        detector = HailoSegDetector(hef_path=str(_here / "model" / "yolo26m_seg.hef"), conf=conf)
+        detector = HailoSegDetector(conf=conf)   # model: DETECTOR_MODEL, see HailoSegDetector.py
         logger.info("Using e-con See3CAM_24CUG source with Hailo detector")
         print("Source: e-con See3CAM_24CUG + Hailo (.hef)")
     except Exception as e:
